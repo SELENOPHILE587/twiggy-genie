@@ -1,0 +1,214 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   TWIGGY GENIE - DESIGN SYSTEM
+========================================= */
+
+:root {
+  --background: #f8f7ff;
+  --foreground: #25213a;
+
+  /* Brand colours */
+  --purple: #7041c5;
+  --purple-dark: #57309f;
+  --purple-light: #eee7ff;
+
+  --blue: #3478d4;
+  --blue-light: #e8f1ff;
+
+  --orange: #ff7900;
+  --orange-dark: #e96800;
+  --orange-light: #fff0e3;
+
+  /* Surfaces */
+  --white: #ffffff;
+  --surface: #ffffff;
+  --surface-secondary: #f5f2fc;
+
+  /* Text */
+  --text-primary: #25213a;
+  --text-secondary: #77758a;
+  --text-muted: #a3a1b2;
+
+  /* Borders and feedback */
+  --border: #e9e5f2;
+  --success: #16834a;
+  --success-light: #e8f7ef;
+  --danger: #dc3545;
+  --danger-light: #fff0f1;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(45, 30, 80, 0.06);
+  --shadow-md: 0 8px 24px rgba(45, 30, 80, 0.09);
+  --shadow-lg: 0 14px 36px rgba(45, 30, 80, 0.12);
+
+  /* Rounded corners */
+  --radius-card: 18px;
+  --radius-button: 12px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9b9e9;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--purple);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 3px solid rgba(112, 65, 197, 0.45);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   REUSABLE TWIGGY COMPONENTS
+========================================= */
+
+@layer components {
+  .twiggy-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .twiggy-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .twiggy-primary-button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: var(--radius-button);
+    padding: 11px 20px;
+    font-weight: 600;
+    transition: 0.2s ease;
+  }
+
+  .twiggy-primary-button:hover {
+    background: var(--purple-dark);
+    transform: translateY(-1px);
+  }
+
+  .twiggy-orange-button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: var(--radius-button);
+    padding: 11px 20px;
+    font-weight: 600;
+    transition: 0.2s ease;
+  }
+
+  .twiggy-orange-button:hover {
+    background: var(--orange-dark);
+    transform: translateY(-1px);
+  }
+
+  .twiggy-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: white;
+    color: var(--text-primary);
+    outline: none;
+  }
+
+  .twiggy-input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(112, 65, 197, 0.12);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --radius-card: 14px;
+  }
+}
